@@ -4,6 +4,7 @@ import BarLoader from 'react-spinners/BarLoader';
 import {toTitleCase} from "../../../services/utils";
 import ScholarshipCard from "../ScholarshipCard";
 import ScholarshipsAPI from "../../../services/ScholarshipsAPI";
+import ScholarshipSearch from "../../../components/ScholarshipSearch";
 class ScholarshipsList extends React.Component {
 
     constructor(props) {
@@ -91,6 +92,14 @@ class ScholarshipsList extends React.Component {
 
         return (
             <div>
+                <div className="mb-4">
+                    <ScholarshipSearch 
+                        onSearch={(query) => {
+                            this.props.history.push(`/scholarship/s/${query}`);
+                        }}
+                        initialValue={searchQuery || ''}
+                    />
+                </div>
                 <h1>
                     {searchQuery && `Scholarships for ${toTitleCase(searchQuery)}`}
                     {!searchQuery && 'Scholarships'}
