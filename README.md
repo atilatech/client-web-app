@@ -15,3 +15,4 @@ You can also install `yarn` with `npm install -g yarn`
 `yarn install`
 
 `yarn start`
+<!-- fix #22: Design a Crypto Scholarship Instagram Carousel ($50) -->
